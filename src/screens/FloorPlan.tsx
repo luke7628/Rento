@@ -7,8 +7,8 @@ import { Empty } from './common';
 import { CashDepositSheet } from './sheets/CashDepositSheet';
 import { MoveInSheet } from './sheets/MoveInSheet';
 import { PaymentSheet } from './sheets/PaymentSheet';
-import { useQuickPay } from './useQuickPay';
-import { useToday } from './useToday';
+import { useQuickPay } from './hooks/useQuickPay';
+import { useToday } from './hooks/useToday';
 
 const QUICK_KEY = 'rent.quickMode';
 

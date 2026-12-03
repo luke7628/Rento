@@ -4,7 +4,7 @@ import { currentRent, recordPayment, useData, type RoomTile } from '../../data';
 import { balanceText, type PaymentMethod } from '../../domain';
 import { BottomSheet, Button, Chip, Icon, Segmented, formatMoney, type ChipTone } from '../../ui';
 import { DateInput, Field, FieldGroup, Input } from '../common';
-import { useToday } from '../useToday';
+import { useToday } from '../hooks/useToday';
 
 const CHIP: Partial<Record<RoomTile['state'], [ChipTone, string]>> = {
   paid: ['green', 'Paid'],

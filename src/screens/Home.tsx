@@ -5,7 +5,7 @@ import { sum } from '../domain';
 import { Chip, Icon, LargeTitle, formatMoney } from '../ui';
 import { formatDate } from '../ui/format';
 import { Card, Page, SectionTitle } from './common';
-import { useToday } from './useToday';
+import { useToday } from './hooks/useToday';
 
 export function Home() {
   const d = useData();

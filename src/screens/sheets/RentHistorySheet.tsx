@@ -4,7 +4,7 @@ import { firstCollectionOnOrAfter, nextCollection } from '../../domain';
 import { BottomSheet, Button, Chip, formatMoney } from '../../ui';
 import { formatDateLong } from '../../ui/format';
 import { DateInput, Field, FieldGroup, MoneyInput } from '../common';
-import { useToday } from '../useToday';
+import { useToday } from '../hooks/useToday';
 
 export function RentHistorySheet({ occupancy, tenantName, open, onClose }: { occupancy: Occupancy; tenantName: string; open: boolean; onClose: () => void }) {
   return (

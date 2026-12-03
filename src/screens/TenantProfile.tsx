@@ -9,7 +9,7 @@ import { Card, Empty, Field, FieldGroup, MoneyInput, Page, SectionTitle } from '
 import { MoveOutSheet } from './sheets/MoveOutSheet';
 import { PaymentSheet } from './sheets/PaymentSheet';
 import { RentHistorySheet } from './sheets/RentHistorySheet';
-import { useToday } from './useToday';
+import { useToday } from './hooks/useToday';
 
 export function TenantProfile() {
   const { occupancyId = '' } = useParams();

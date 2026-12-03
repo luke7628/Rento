@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { todayIn } from '../domain';
+import { todayIn } from '../../domain';
 
 export function useToday(): string {
   const [today, setToday] = useState(() => todayIn());

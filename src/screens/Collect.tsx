@@ -3,7 +3,7 @@ import { propertySummary, useData } from '../data';
 import { Chip, Icon, LargeTitle, formatMoney } from '../ui';
 import { formatDate } from '../ui/format';
 import { Card, Empty, Page } from './common';
-import { useToday } from './useToday';
+import { useToday } from './hooks/useToday';
 
 export function Collect() {
   const d = useData();

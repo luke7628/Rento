@@ -4,7 +4,7 @@ import { saveProperty, useData, type Property } from '../data';
 import { weekday } from '../domain';
 import { ListGroup, ListRow, NavBar } from '../ui';
 import { DateInput, Field, FieldGroup, Input, Page } from './common';
-import { useToday } from './useToday';
+import { useToday } from './hooks/useToday';
 
 export function PropertyDetail() {
   const { propertyId = '' } = useParams();

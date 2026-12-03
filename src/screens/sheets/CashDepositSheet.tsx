@@ -4,7 +4,7 @@ import { sum } from '../../domain';
 import { BottomSheet, Button, Icon, formatMoney } from '../../ui';
 import { formatDate } from '../../ui/format';
 import { Empty } from '../common';
-import { useToday } from '../useToday';
+import { useToday } from '../hooks/useToday';
 
 export function CashDepositSheet({ open, summary, onClose }: { open: boolean; summary: PropertySummary; onClose: () => void }) {
   return (

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { recordPayment } from '../data';
+import { recordPayment } from '../../data';
 
 export interface PendingQuickPay {
   key: number;
