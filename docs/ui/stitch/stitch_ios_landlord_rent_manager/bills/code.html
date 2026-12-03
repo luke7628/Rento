@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bills — Harbour &amp; Key</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C1C1E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFEFF4',
+        'on-primary-container': '#1C1C1E',
+        'secondary': '#525257',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5E5EA',
+        'on-secondary-container': '#1C1C1E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'status-green-bg': '#DCFCE7',
+        'status-green-text': '#15803D',
+        'status-amber-bg': '#FEF3C7',
+        'status-amber-text': '#B45309',
+        'status-red-bg': '#FEE2E2',
+        'status-red-text': '#B91C1C',
+        'status-blue-bg': '#DBEAFE',
+        'status-blue-text': '#1D4ED8',
+        'status-gray-bg': '#EFEFF4',
+        'status-gray-text': '#525257',
+        'light-background': '#F2F2F7',
+        'light-on-background': '#000000',
+        'light-surface': '#F2F2F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F9FB',
+        'light-surface-container': '#EFEFF4',
+        'light-surface-container-high': '#E5E5EA',
+        'light-surface-container-highest': '#D1D1D6',
+        'light-on-surface': '#000000',
+        'light-on-surface-variant': '#525257',
+        'light-outline': '#C6C6C8',
+        'light-outline-variant': '#E5E5EA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'tile-gap': '6px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '13px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Large Collapsing Title Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-xs flex items-center justify-between">
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Bills</h1>
+    </header>
+
+    <main class="flex-1 pt-gutter-md pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- Horizontal Loan Carousel -->
+      <section aria-label="Property loans" class="flex gap-gutter-md overflow-x-auto px-page-margin pb-gutter-xs">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg min-w-[260px] shrink-0 flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Maple St</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$3,890 on the 15th</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-amber-text">Fixed rate ends in 8 months</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg min-w-[260px] shrink-0 flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Oak Ave</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$4,120 on the 22nd</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-amber-text">Fixed rate ends in 14 months</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg min-w-[260px] shrink-0 flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Birch Rd</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$3,250 on the 1st</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Variable rate · 6.14%</p>
+        </article>
+      </section>
+
+      <!-- Scrollable Category Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto px-page-margin">
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Water</span></button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Electricity</span></button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Gas</span></button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Internet</span></button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Council</span></button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Land tax</span></button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md shrink-0"><span data-design-text-token="label-md">Insurance</span></button>
+      </div>
+
+      <!-- This Week -->
+      <section class="px-page-margin flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface px-gutter-xs">This week</h2>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-light-surface-container-lowest rounded-lg overflow-hidden">
+          <li class="pl-gutter-lg flex items-center gap-gutter-md">
+            <button type="button" aria-label="Mark Sydney Water paid" class="w-5 h-5 rounded-full border-2 border-light-outline shrink-0"></button>
+            <div class="flex-1 flex items-center justify-between gap-gutter-md pr-gutter-lg py-gutter-md border-b border-light-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sydney Water</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Maple St · Due Thu 10 Dec</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">$312</span>
+            </div>
+          </li>
+          <li class="pl-gutter-lg flex items-center gap-gutter-md">
+            <button type="button" aria-label="Mark AGL Electricity paid" class="w-5 h-5 rounded-full border-2 border-light-outline shrink-0"></button>
+            <div class="flex-1 flex items-center justify-between gap-gutter-md pr-gutter-lg py-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">AGL Electricity</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Oak Ave · Due Sat 12 Dec</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">$486</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Next Week -->
+      <section class="px-page-margin flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface px-gutter-xs">Next week</h2>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-light-surface-container-lowest rounded-lg overflow-hidden">
+          <li class="pl-gutter-lg flex items-center gap-gutter-md">
+            <button type="button" aria-label="Mark City of Sydney Council paid" class="w-5 h-5 rounded-full border-2 border-light-outline shrink-0"></button>
+            <div class="flex-1 flex items-center justify-between gap-gutter-md pr-gutter-lg py-gutter-md border-b border-light-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">City of Sydney Council</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Maple St · Due Tue 15 Dec</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">$540</span>
+            </div>
+          </li>
+          <li class="pl-gutter-lg flex items-center gap-gutter-md bg-light-surface-container-low">
+            <button type="button" aria-label="Aussie Broadband paid" class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check</span>
+            </button>
+            <div class="flex-1 flex items-center justify-between gap-gutter-md pr-gutter-lg py-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-through">Aussie Broadband</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Birch Rd · Paid 3 Dec</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant tabular-nums">$89</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="Main navigation" class="grid grid-cols-4 bg-light-surface-container-lowest/85 backdrop-blur-md border-t border-light-outline-variant py-gutter-sm px-gutter-xs">
+          <a role="tab" aria-selected="false" href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a role="tab" aria-selected="false" href="../collect/Collect.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Collect</span>
+          </a>
+          <a role="tab" aria-selected="true" href="Bills.html" class="flex flex-col items-center gap-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bills</span>
+          </a>
+          <a role="tab" aria-selected="false" href="../maintenance/Maintenance.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Maintenance</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

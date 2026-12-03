@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>收租管理 · 预览</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#15181e;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--accbg:#ccfbf1;
+--g:#16a34a;--gbg:#dcfce7;--y:#b45309;--ybg:#fef3c7;--r:#b91c1c;--rbg:#fee2e2;--b:#1d4ed8;--bbg:#dbeafe;--gray:#eceef1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#dfe2e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.12)}
+#top{background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;min-height:52px}
+#top h1{margin:0;font-size:17px;font-weight:700;flex:1}
+#top .sub{font-size:12px;color:var(--mut);font-weight:400;display:block;margin-top:2px}
+.ib{border:0;background:none;padding:6px;border-radius:8px;display:flex;color:var(--ink)}
+.ib:active{background:var(--gray)}
+#view{flex:1;overflow:auto;padding:12px 12px 28px}
+nav{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:8px 0 7px;border:0;background:none;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .l{font-size:12px;color:var(--mut)}.stat .v{font-size:21px;font-weight:700;margin-top:4px}
+.stat .s{font-size:11px;color:var(--mut);margin-top:2px}
+.hero{background:var(--ink);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.hero .l{font-size:12px;opacity:.7}.hero .v{font-size:30px;font-weight:700;margin:4px 0 2px}.hero .s{font-size:12px;opacity:.7}
+.row{display:flex;align-items:center;gap:10px}
+.row.sp{justify-content:space-between}
+.mut{color:var(--mut)}.sm{font-size:12px}.b{font-weight:700}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0;padding-top:2px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--gray);color:var(--mut);white-space:nowrap}
+.chip.g{background:var(--gbg);color:var(--g)}.chip.y{background:var(--ybg);color:var(--y)}.chip.r{background:var(--rbg);color:var(--r)}.chip.b{background:var(--bbg);color:var(--b)}
+.pbar{height:6px;background:var(--gray);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.pbar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.hc{cursor:pointer}.hc:active{background:#fafafa}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;color:var(--mut);margin:2px 0 10px}
+.legend span{display:flex;align-items:center;gap:4px}.legend i{width:10px;height:10px;border-radius:3px;display:block;border:1px solid rgba(0,0,0,.12)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-size:13px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:92px;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.rm{border:1.5px solid transparent;border-radius:9px;padding:6px 6px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;min-width:0;position:relative}
+.rm .n{font-size:10.5px;color:rgba(0,0,0,.55)}
+.rm .p{font-size:12.5px;font-weight:700;line-height:1.2;word-break:break-word}
+.rm .a{font-size:12px}
+.rm .t{position:absolute;top:4px;right:4px;font-size:9px;background:var(--b);color:#fff;border-radius:4px;padding:1px 4px}
+.rm.paid{background:var(--gbg);border-color:#86efac;color:#14532d}
+.rm.part{background:var(--ybg);border-color:#fcd34d;color:#78350f}
+.rm.late{background:var(--rbg);border-color:#fca5a5;color:#7f1d1d}
+.rm.wait{background:#fff;border-color:#cbd5e1}
+.rm.vac{background:var(--gray);border-color:#d5d9df;color:#6b7280}
+.rm.in{background:var(--bbg);border-color:#93c5fd;color:#1e3a8a}
+.cm{border:1.5px dashed #d5d9df;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9ca3af;background:#fafafa}
+.bar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:13px 14px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;width:100%}
+.btn.acc{background:var(--acc)}.btn.sec{background:var(--gray);color:var(--ink)}.btn.sm2{padding:8px 12px;font-size:13px;width:auto;border-radius:9px}
+.btn:disabled{opacity:.4}
+.btn:active{filter:brightness(.92)}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;width:100%;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.mask{position:absolute;inset:0;background:rgba(15,20,30,.4);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:10px 16px 20px;padding-bottom:max(20px,env(safe-area-inset-bottom));max-height:88%;overflow:auto}
+.grab{width:38px;height:4px;background:#d1d5db;border-radius:9px;margin:0 auto 12px}
+.big{font-size:30px;font-weight:800;margin:10px 0 2px}
+.gap{display:flex;gap:8px}.gap>*{flex:1}
+#ov{position:absolute;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}
+#ov.on{display:flex}
+#toast{position:absolute;left:12px;right:12px;bottom:76px;background:#111827;color:#fff;border-radius:12px;padding:11px 14px;display:none;align-items:center;justify-content:space-between;z-index:40;font-size:13px}
+#toast.on{display:flex}
+#toast button{background:none;border:0;color:#5eead4;font-weight:700}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:12px}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;padding:0}
+.chk.on{background:var(--g);border-color:var(--g)}
+.res{background:var(--gray);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.55}
+.res b{font-size:16px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"></div>
+  <div id="view"></div>
+  <nav id="nav"></nav>
+  <div id="ov"></div>
+  <div id="sh"></div>
+  <div id="toast"></div>
+</div>
+<script>
+const DAY=864e5;
+const D=s=>new Date(s+'T00:00:00Z');
+const add=(d,n)=>new Date(d.getTime()+n*DAY);
+const diff=(a,b)=>Math.round((a-b)/DAY);
+const fmt=d=>d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const fmtS=d=>d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const iso=d=>d.toISOString().slice(0,10);
+const M=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-AU');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const TPL=[['房1',0,1,1],['房2',0,2,1],['房3',0,3,1],['房4',0,1,2],['房5',0,2,2],['房6',1,1,1],['房7',1,2,1],['房8',1,3,1],['房9',1,4,1],['房10',1,1,2]];
+const COM=[[['浴室',4,1,1],['客厅 / 厨房',3,2,2]],[['浴室',2,2,1],['休息区',3,2,2]]];
+const FL=['一楼','二楼'];
+
+function mkT(s,rent,start){
+  const [n,pc,arr,since,note,leave]=s;
+  const paid=pc==='p'?rent:pc==='h'?Math.round(rent/2):0;
+  const ledger=[];
+  if(paid)ledger.push({d:fmt(D(start)),m:'现金',a:paid,w:'Sen',cur:1});
+  ledger.push({d:fmt(add(D(start),-14)),m:'现金',a:rent,w:'Sen'},{d:fmt(add(D(start),-28)),m:'现金',a:rent,w:'Sen'});
+  const hist=[{d:since,r:rent-20}];
+  if(since<'2026-01-01')hist.push({d:'2026-01-01',r:rent});
+  return {n,rent,charge:rent,paid,arr,since,note:note||'',leave:leave||null,bw:2,ledger,hist};
+}
+function mkH(name,addr,start,spec){
+  return {name,addr,start,rooms:TPL.map((t,i)=>{
+    const [rent,ts,inc]=spec[i];
+    return {id:i,n:t[0],f:t[1],x:t[2],y:t[3],rent,t:ts?mkT(ts,rent,start):null,inc:inc||null};
+  })};
+}
+const H=[
+ mkH('Maple St 屋','示例地址 A','2026-12-06',[
+  [480,['Wei Zhang','p',0,'2025-03-02','需要车位']],
+  [520,['Minh Tran','n',0,'2025-06-15','']],
+  [560,['Yu Chen','n',0,'2024-11-10','夜班，早上请勿打扰']],
+  [440,['Sara Lee','h',0,'2025-09-07','']],
+  [500,['Tom Brown','n',500,'2025-01-19','上期欠 $500，说本周补']],
+  [600,['Aiko Sato','p',0,'2025-08-03','']],
+  [460,['Raj Patel','n',0,'2026-02-01','']],
+  [540,null,{n:'Lily Wang',d:'2026-12-09'}],
+  [480,['Jack Wilson','n',0,'2025-04-20','','2026-12-13']],
+  [520,['Hana Kim','p',0,'2025-12-07','']]]),
+ mkH('Oak Ave 屋','示例地址 B','2026-12-06',[
+  [500,['Ahmed Ali','p',0,'2025-02-10','']],
+  [480,['Zoe Park','n',0,'2025-10-01','']],
+  [540,['Dan Nguyen','n',0,'2024-12-14','']],
+  [460,['Mia Wang','p',0,'2026-03-08','']],
+  [520,['Leo Garcia','n',260,'2025-07-12','上期少付 $260']],
+  [580,null],
+  [500,['Priya Singh','p',0,'2025-05-25','']],
+  [480,['Ken Ito','n',0,'2026-01-11','']],
+  [540,['Emma Cole','h',0,'2025-11-02','']],
+  [500,['Hao Liu','n',0,'2026-06-14','']]]),
+ mkH('Pine Rd 屋','示例地址 C','2026-11-29',[
+  [490,['Nina Rossi','p',0,'2025-03-30','']],
+  [510,null],
+  [530,['Omar Khan','p',0,'2025-09-21','']],
+  [450,['Yuki Tanaka','p',0,'2026-04-05','']],
+  [500,['Ben Hall','n',490,'2025-08-17','欠一期，已发消息']],
+  [570,['Grace Liu','p',0,'2024-10-06','']],
+  [470,['Sam Reid','p',0,'2026-05-10','']],
+  [520,null],
+  [490,['Ivy Zhou','h',0,'2025-12-14','']],
+  [510,['Carl Meyer','p',0,'2025-01-26','']]])
+];
+const BILLS=[
+ {id:1,h:0,cat:'网络',p:'NBN 供应商',a:89,due:'2026-12-05',paid:false},
+ {id:2,h:1,cat:'水费',p:'Sydney Water',a:402,due:'2026-12-03',paid:true},
+ {id:3,h:0,cat:'电费',p:'电力公司',a:468,due:'2026-12-09',paid:true},
+ {id:4,h:0,cat:'水费',p:'Sydney Water',a:386,due:'2026-12-10',paid:false},
+ {id:5,h:1,cat:'电费',p:'电力公司',a:512,due:'2026-12-12',paid:false},
+ {id:6,h:2,cat:'燃气',p:'燃气公司',a:148,due:'2026-12-14',paid:false},
+ {id:7,h:1,cat:'网络',p:'NBN 供应商',a:89,due:'2026-12-18',paid:false},
+ {id:8,h:2,cat:'网络',p:'NBN 供应商',a:89,due:'2026-12-20',paid:false},
+ {id:9,h:2,cat:'其他',p:'除虫服务',a:180,due:'2026-12-22',paid:false},
+ {id:10,h:0,cat:'Council rates',p:'Council',a:612,due:'2026-12-31',paid:false},
+ {id:11,h:2,cat:'保险',p:'Landlord 保险',a:1480,due:'2027-01-15',paid:false},
+ {id:12,h:1,cat:'Land tax',p:'Revenue NSW',a:2840,due:'2027-01-31',paid:false}
+];
+const LOANS=[
+ {h:0,l:'示例银行 A',bal:612400,rate:6.14,type:'固定',fix:'2027-08-14',day:15,a:3890},
+ {h:1,l:'示例银行 B',bal:548900,rate:5.89,type:'浮动',fix:null,day:1,a:3520},
+ {h:2,l:'示例银行 C',bal:701200,rate:6.29,type:'固定',fix:'2027-02-03',day:20,a:4310}
+];
+const MC=['维修','水电工','清洁','园艺','工时','其他'];
+const MAINT=[
+ {h:0,c:'水电工',a:240,hr:0,d:'2026-12-01',n:'房5 水龙头漏水'},
+ {h:1,c:'维修',a:85,hr:0,d:'2026-12-01',n:'房9 门锁更换'},
+ {h:2,c:'工时',a:0,hr:3,d:'2026-11-29',n:'自己修围栏'},
+ {h:0,c:'清洁',a:120,hr:0,d:'2026-11-28',n:'空房清洁 房8'},
+ {h:1,c:'园艺',a:90,hr:0,d:'2026-11-25',n:'前院修剪'}
+];
+const S={tab:'home',hi:null,fl:0,sh:null,pf:null,cash:[1040,1560,2080],last:null,bf:'全部',mh:0,mc:'维修',tm:null};
+
+const due=t=>t.arr+t.charge-t.paid;
+function stat(r){if(!r.t)return r.inc?'in':'vac';const d=due(r.t);if(d<=0)return 'paid';if(r.t.arr>0)return 'late';if(r.t.paid>0)return 'part';return 'wait';}
+const SL={paid:'已付',part:'部分',late:'逾期',wait:'待收',vac:'空房','in':'待入住'};
+const SC={paid:'g',part:'y',late:'r',wait:'',vac:'','in':'b'};
+function hsum(h){let exp=0,got=0,late=0,vac=0;h.rooms.forEach(r=>{if(!r.t){vac++;return}exp+=r.t.arr+r.t.charge;got+=r.t.paid;if(stat(r)==='late')late++;});return{exp,got,late,vac};}
+const allT=()=>H.flatMap((h,hi)=>h.rooms.filter(r=>r.t).map(r=>({h,hi,r,t:r.t})));
+const rm=()=>H[S.sh.h].rooms[S.sh.r];
+
+const IC={
+ home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ collect:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>',
+ bills:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+ maint:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+ gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
+};
+
+function toast(msg,undo){const t=$('#toast');t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button data-a="undo">撤销</button>':'');t.classList.add('on');clearTimeout(S.tm);S.tm=setTimeout(()=>t.classList.remove('on'),5000);}
+
+function render(){
+  const T={home:'主页',collect:'收租',bills:'账单',maint:'维修 Maintenance'};
+  let top='';
+  if(S.tab==='collect'&&S.hi!==null){
+    const h=H[S.hi];
+    top=`<button class="ib" data-a="back">${IC.back}</button><h1>${esc(h.name)}<span class="sub">本期收租日 ${fmt(D(h.start))} · 下次 ${fmt(add(D(h.start),14))}</span></h1><button class="ib" data-a="gear">${IC.gear}</button>`;
+  }else{
+    top=`<h1>${T[S.tab]}</h1>`+(S.tab==='collect'?`<button class="ib" data-a="gear">${IC.gear}</button>`:'');
+  }
+  $('#top').innerHTML=top;
+  $('#view').innerHTML={home:vHome,collect:S.hi===null?vCollect:vHouse,bills:vBills,maint:vMaint}[S.tab]();
+  $('#nav').innerHTML=[['home','主页'],['collect','收租'],['bills','账单'],['maint','维修']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${IC[k]}<span>${l}</span></button>`).join('');
+  renderSheet();renderProf();
+}
+
+function vHome(){
+  const ts=allT();
+  const rentM=ts.reduce((s,x)=>s+x.t.rent,0)*26/12;
+  const loanM=LOANS.reduce((s,l)=>s+l.a,0);
+  const billM=BILLS.filter(b=>b.due.startsWith('2026-12')).reduce((s,b)=>s+b.a,0);
+  const mtM=MAINT.filter(m=>m.d.startsWith('2026-12')).reduce((s,m)=>s+m.a,0);
+  const exp=loanM+billM+mtM;
+  let late=0,lateAmt=0;ts.forEach(x=>{if(stat(x.r)==='late'){late++;lateAmt+=due(x.t)}});
+  const sums=H.map(hsum);const got=sums.reduce((s,x)=>s+x.got,0),need=sums.reduce((s,x)=>s+x.exp,0);
+  const vac=sums.reduce((s,x)=>s+x.vac,0);
+  const bills=BILLS.filter(b=>!b.paid).sort((a,b)=>a.due<b.due?-1:1).slice(0,4);
+  const ev=[];
+  H.forEach((h,hi)=>h.rooms.forEach(r=>{
+    if(r.inc)ev.push({d:r.inc.d,t:'入住',x:`${r.inc.n} → ${h.name} ${r.n}`,c:'b'});
+    if(r.t&&r.t.leave)ev.push({d:r.t.leave,t:'退租',x:`${r.t.n} ← ${h.name} ${r.n}`,c:'y'});
+  }));
+  ev.sort((a,b)=>a.d<b.d?-1:1);
+  return `<div class="note">预览版 · 全部为示例数据，改动只在当前页面有效</div>
+  <div class="hero"><div class="l">本月净现金流（预估）</div><div class="v">${M(rentM-exp)}</div><div class="s">租金 ${M(rentM)} − 开支 ${M(exp)}</div></div>
+  <div class="grid2" style="margin-bottom:12px">
+   <div class="stat"><div class="l">总租金 / 月</div><div class="v">${M(rentM)}</div><div class="s">${ts.length} 位房客</div></div>
+   <div class="stat"><div class="l">总开支 / 月</div><div class="v">${M(exp)}</div><div class="s">贷款 ${M(loanM)}</div></div>
+   <div class="stat"><div class="l">本期已收</div><div class="v">${M(got)}</div><div class="s">应收 ${M(need)}</div></div>
+   <div class="stat"><div class="l">空房</div><div class="v">${vac}</div><div class="s">共 30 间</div></div>
+  </div>
+  <div class="card"><h3>待办事项</h3>
+   ${late?`<div class="li hc" data-a="tab" data-v="collect"><span class="dot" style="background:var(--r)"></span><div style="flex:1"><div class="b">${late} 位房客逾期</div><div class="sm mut">合计 ${M(lateAmt)}</div></div><span class="chip r">去收租</span></div>`:''}
+   <div class="li"><span class="dot" style="background:var(--y)"></span><div style="flex:1"><div class="b">Maple St 屋 烟雾报警器年检</div><div class="sm mut">到期 20 Dec</div></div></div>
+   <div class="li"><span class="dot" style="background:var(--y)"></span><div style="flex:1"><div class="b">Pine Rd 屋 保险续保</div><div class="sm mut">到期 15 Jan</div></div></div>
+   <div class="li"><span class="dot" style="background:var(--b)"></span><div style="flex:1"><div class="b">Oak Ave 屋 房6 空置</div><div class="sm mut">需要发布招租</div></div></div>
+  </div>
+  <div class="card"><h3>即将到来的账单</h3>
+   ${bills.map(b=>`<div class="li hc" data-a="tab" data-v="bills"><div style="flex:1"><div class="b">${esc(b.cat)} · ${esc(H[b.h].name)}</div><div class="sm mut">${fmt(D(b.due))}</div></div><div class="b">${M(b.a)}</div></div>`).join('')}
+  </div>
+  <div class="card"><h3>入住 / 退租提醒</h3>
+   ${ev.map(e=>`<div class="li"><span class="chip ${e.c}">${e.t}</span><div style="flex:1"><div class="b">${esc(e.x)}</div><div class="sm mut">${fmt(D(e.d))}</div></div></div>`).join('')||'<div class="mut sm">暂无</div>'}
+  </div>`;
+}
+
+function vCollect(){
+  return H.map((h,i)=>{
+    const s=hsum(h);const pct=s.exp?Math.round(s.got/s.exp*100):0;
+    return `<div class="card hc" data-a="house" data-v="${i}">
+     <div class="row sp"><div><div class="b" style="font-size:16px">${esc(h.name)}</div><div class="sm mut">${esc(h.addr)}</div></div><div style="text-align:right"><div class="sm mut">收租日</div><div class="b">${fmt(D(h.start))}</div></div></div>
+     <div class="pbar"><i style="width:${pct}%"></i></div>
+     <div class="row sp"><div class="sm"><b>${M(s.got)}</b> <span class="mut">/ ${M(s.exp)}</span></div>
+     <div class="row" style="gap:6px">${s.late?`<span class="chip r">${s.late} 人逾期</span>`:''}${s.vac?`<span class="chip">${s.vac} 空房</span>`:''}</div></div>
+    </div>`;}).join('')+`<div class="sm mut" style="text-align:center;margin-top:4px">点击物业进入房间图 · 右上角齿轮管理物业</div>`;
+}
+
+function vHouse(){
+  const h=H[S.hi];const s=hsum(h);
+  const leg=[['#dcfce7','已付'],['#fef3c7','部分'],['#fee2e2','逾期'],['#fff','待收'],['#eceef1','空房'],['#dbeafe','待入住']].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
+  const cells=h.rooms.filter(r=>r.f===S.fl).map(r=>{
+    const st=stat(r);let p='',a='';
+    if(r.t){p=esc(r.t.n);const d=due(r.t);a=d>0?(r.t.paid>0||r.t.arr>0&&st!=='late'?'欠 ':'')+M(d):(d<0?'预付 '+M(-d):'✓ 已付');if(st==='late')a='欠 '+M(d);}
+    else if(r.inc){p=esc(r.inc.n);a=fmt(D(r.inc.d));}
+    else{p='空房';a=M(r.rent)+'/两周';}
+    return `<button class="rm ${st}" style="grid-column:${r.x} / span 1;grid-row:${r.y}" data-a="room" data-v="${r.id}">
+     ${r.t&&r.t.leave?`<span class="t">${fmt(D(r.t.leave)).replace('Sun ','').replace('Sun, ','')} 搬走</span>`:''}
+     <span class="n">${r.n} · ${M(r.rent)}</span><span class="p">${p}</span><span class="a">${a}</span></button>`;
+  }).join('');
+  const com=COM[S.fl].map(c=>`<div class="cm" style="grid-column:${c[1]} / span ${c[2]};grid-row:${c[3]}">${c[0]}</div>`).join('');
+  return `<div class="tabs">${FL.map((f,i)=>`<button class="${S.fl===i?'on':''}" data-a="floor" data-v="${i}">${f}</button>`).join('')}</div>
+  <div class="legend">${leg}</div>
+  <div class="plan">${cells}${com}</div>
+  <div class="bar">
+   <div class="row sp"><div><div class="sm mut">本期已收 / 应收</div><div class="b" style="font-size:17px">${M(s.got)} <span class="mut" style="font-weight:400">/ ${M(s.exp)}</span></div></div>
+   <div style="text-align:right"><div class="sm mut">现金未存入</div><div class="b" style="font-size:17px">${M(S.cash[S.hi])}</div></div></div>
+   <button class="btn sec" style="margin-top:10px" data-a="deposit" ${S.cash[S.hi]>0?'':'disabled'}>登记现金存款</button>
+  </div>`;
+}
+
+function renderSheet(){
+  const el=$('#sh');
+  if(!S.sh){el.innerHTML='';return;}
+  const h=H[S.sh.h],r=rm();
+  let body='';
+  if(S.sh.k==='gear'){
+    body=`<div class="b" style="font-size:16px;margin-bottom:6px">物业管理</div>`+['增加物业','编辑物业信息','编辑房间与户型布局','家人权限'].map(x=>`<div class="li hc" data-a="soon"><div style="flex:1" class="b">${x}</div><span class="chip">开发中</span></div>`).join('');
+  }else if(S.sh.k==='pay'){
+    const t=r.t,st=stat(r),d=due(t);
+    body=`<div class="row sp"><div><div class="b" style="font-size:17px">${esc(t.n)}</div><div class="sm mut">${h.name} · ${r.n} · ${M(t.rent)}/两周</div></div><span class="chip ${SC[st]}">${SL[st]}</span></div>
+    <div class="big" style="color:${d>0?'var(--ink)':'var(--g)'}">${d>0?M(d):(d<0?'预付 '+M(-d):'已结清')}</div>
+    <div class="sm mut">本期 ${M(t.charge)}${t.arr?` + 往期欠款 ${M(t.arr)}`:''}${t.paid?` − 已付 ${M(t.paid)}`:''}</div>
+    <div style="margin:14px 0 10px" class="gap"><button class="btn acc" data-a="payfull" data-m="现金" ${d>0?'':'disabled'}>现金全额 ${d>0?M(d):''}</button><button class="btn sec" data-a="payfull" data-m="转账" ${d>0?'':'disabled'}>转账全额</button></div>
+    <label>部分付款</label><div class="gap" style="grid-template-columns:1fr 90px 80px"><input id="pAmt" type="number" inputmode="numeric" placeholder="金额"><select id="pM"><option>现金</option><option>转账</option></select><button class="btn sm2" style="width:100%" data-a="paypart">记录</button></div>
+    <button class="btn sec" style="margin-top:14px" data-a="prof">查看房客资料</button>`;
+  }else if(S.sh.k==='in'){
+    body=`<div class="b" style="font-size:17px">新房客入住 · ${h.name} ${r.n}</div>
+    <label>姓名</label><input id="miN" value="${r.inc?esc(r.inc.n):''}" placeholder="房客姓名">
+    <div class="gap"><div><label>入住日期</label><input id="miDate" type="date" value="${r.inc?r.inc.d:iso(add(D(h.start),3))}" min="${h.start}"></div><div><label>每两周租金</label><input id="miRent" type="number" value="${r.rent}"></div></div>
+    <label>Bond（周数，每周 = 两周租金 ÷ 2）</label><select id="miBw"><option value="2" selected>2 周</option><option value="3">3 周</option><option value="4">4 周</option></select>
+    <div class="res" id="miOut"></div>
+    <button class="btn acc" style="margin-top:14px" data-a="movein">确认入住并生成应收</button>`;
+  }
+  el.innerHTML=`<div class="mask" data-a="closesh"><div class="sheet" data-stop="1"><div class="grab"></div>${body}</div></div>`;
+  if(S.sh.k==='in')calcIn();
+}
+function calcIn(){
+  const h=H[S.sh.h];const rent=+$('#miRent').value||0;const dt=D($('#miDate').value||h.start);
+  const N=add(D(h.start),14);const days=Math.max(0,Math.min(14,diff(N,dt)));
+  const amt=Math.round(rent/14*days);const bw=+$('#miBw').value;
+  $('#miOut').innerHTML=`日租 ${'$'+(rent/14).toFixed(2)} × ${days} 天（${fmt(dt)} → ${fmt(N)}，入住当天计费）<br>首期补差 <b>${M(amt)}</b><br><span class="mut">之后从 ${fmt(N)} 起按 ${M(rent)}/两周常规收取 · Bond ${M(rent/2*bw)}</span>`;
+  return amt;
+}
+function calcOut(){
+  const {h,r}=S.pf;const hh=H[h],t=hh.rooms[r].t;const P=D(hh.start);
+  const m=D($('#moD').value||hh.start);const days=Math.max(0,Math.min(14,diff(m,P)));
+  const billed=Math.round(t.rent/14*days);const net=t.paid-(t.arr+billed);
+  $('#moOut').innerHTML=`日租 ${'$'+(t.rent/14).toFixed(2)} × 已住 ${days} 天（搬走当天不计费）= ${M(billed)}<br>已付 ${M(t.paid)}${t.arr?` · 往期欠款 ${M(t.arr)}`:''}<br>${net>=0?`应退房客 <b>${M(net)}</b>`:`房客需补 <b>${M(-net)}</b>`}<br><span class="mut">Bond ${M(t.rent/2*t.bw)} 另行结算</span>`;
+}
+
+function renderProf(){
+  const el=$('#ov');
+  if(!S.pf){el.classList.remove('on');el.innerHTML='';return;}
+  const {h,r}=S.pf;const hh=H[h],rr=hh.rooms[r],t=rr.t,st=stat(rr),d=due(t);
+  el.classList.add('on');
+  el.innerHTML=`<div id="top" style="position:static"><button class="ib" data-a="closeprof">${IC.back}</button><h1>${esc(t.n)}<span class="sub">${hh.name} · ${rr.n}</span></h1><span class="chip ${SC[st]}">${SL[st]}</span></div>
+  <div style="flex:1;overflow:auto;padding:12px">
+   <div class="card"><div class="grid2">
+    <div><div class="sm mut">入住日期</div><div class="b">${fmtS(D(t.since))}</div></div>
+    <div><div class="sm mut">当前租金</div><div class="b">${M(t.rent)} / 两周</div></div>
+    <div><div class="sm mut">当前余额</div><div class="b" style="color:${d>0?'var(--r)':'var(--g)'}">${d>0?'欠 '+M(d):d<0?'预付 '+M(-d):'已结清'}</div></div>
+    <div><div class="sm mut">Bond</div><div class="b">${M(t.rent/2*t.bw)}</div></div></div>
+    <label>Bond 周数</label><select data-a="bw">${[2,3,4].map(n=>`<option value="${n}" ${t.bw===n?'selected':''}>${n} 周</option>`).join('')}</select></div>
+   <div class="card"><h3>备注 / 需求 / 注意事项</h3><textarea id="pfNote" placeholder="例如：夜班、需要车位、宠物…">${esc(t.note)}</textarea></div>
+   <div class="card"><h3>收款记录</h3>${t.ledger.map(e=>`<div class="li"><div style="flex:1"><div class="b">${M(e.a)} · ${e.m}</div><div class="sm mut">${e.d} · 记录人 ${e.w}</div></div></div>`).join('')}</div>
+   <div class="card"><h3>租金变动</h3>${[...t.hist].reverse().map(x=>`<div class="li"><div style="flex:1" class="sm mut">${fmtS(D(x.d))}</div><div class="b">${M(x.r)}</div></div>`).join('')}</div>
+   <div class="card"><h3>办理搬走</h3><label>搬走日期</label><input id="moD" type="date" value="${t.leave||iso(add(D(hh.start),7))}" min="${hh.start}" max="${iso(add(D(hh.start),14))}"><div class="res" id="moOut"></div></div>
+  </div>`;
+  calcOut();
+}
+
+function vBills(){
+  const cats=['全部','水费','电费','燃气','网络','Council rates','Land tax','保险','其他'];
+  const list=BILLS.filter(b=>S.bf==='全部'||b.cat===S.bf).sort((a,b)=>a.due<b.due?-1:1);
+  const pend=BILLS.filter(b=>!b.paid).reduce((s,b)=>s+b.a,0);
+  const mths=f=>{if(!f)return '';const n=Math.round(diff(D(f),D('2026-12-03'))/30.4);return `固定期剩 ${n} 个月`;};
+  return `<div class="card"><h3>贷款</h3>${LOANS.map(l=>`<div class="li"><div style="flex:1"><div class="b">${H[l.h].name}</div><div class="sm mut">${l.l} · ${l.rate}% ${l.type} · 每月 ${l.day} 日扣款</div>${l.fix?`<div class="sm" style="color:var(--y)">${mths(l.fix)}（${fmtS(D(l.fix))}）</div>`:''}</div><div style="text-align:right"><div class="b">${M(l.a)}</div><div class="sm mut">余额 ${M(l.bal)}</div></div></div>`).join('')}</div>
+  <div class="row sp" style="margin:4px 2px 8px"><div class="b" style="font-size:15px">账单</div><div class="sm mut">未付合计 <b style="color:var(--ink)">${M(pend)}</b></div></div>
+  <div class="tabs" style="overflow-x:auto;flex-wrap:nowrap">${cats.map(c=>`<button class="${S.bf===c?'on':''}" style="white-space:nowrap" data-a="bf" data-v="${c}">${c}</button>`).join('')}</div>
+  <div class="card" style="padding-top:8px;padding-bottom:6px">${list.map(b=>`<div class="li"><button class="chk ${b.paid?'on':''}" data-a="billpaid" data-v="${b.id}">${b.paid?'✓':''}</button><div style="flex:1;${b.paid?'opacity:.5':''}"><div class="b">${esc(b.cat)} · ${esc(b.p)}</div><div class="sm mut">${H[b.h].name} · ${fmt(D(b.due))}</div></div><div class="b" style="${b.paid?'opacity:.5;text-decoration:line-through':''}">${M(b.a)}</div></div>`).join('')}</div>`;
+}
+
+function vMaint(){
+  const tot=H.map((h,i)=>MAINT.filter(m=>m.h===i).reduce((s,m)=>s+m.a,0));
+  return `<div class="card"><h3>快速录入</h3>
+   <div class="tabs">${H.map((h,i)=>`<button class="${S.mh===i?'on':''}" data-a="mh" data-v="${i}">${h.name.replace(' 屋','')}</button>`).join('')}</div>
+   <div class="tabs">${MC.map(c=>`<button class="${S.mc===c?'on':''}" data-a="mc" data-v="${c}">${c}</button>`).join('')}</div>
+   <div class="gap"><div><label>金额 $</label><input id="mA" type="number" inputmode="decimal" placeholder="0"></div><div><label>工时 h</label><input id="mHr" type="number" inputmode="decimal" placeholder="0"></div></div>
+   <label>说明</label><input id="mN" placeholder="例如：房5 水龙头漏水">
+   <button class="btn acc" style="margin-top:12px" data-a="msave">保存</button></div>
+  <div class="grid2" style="margin-bottom:12px">${H.map((h,i)=>`<div class="stat"><div class="l">${h.name.replace(' 屋','')}</div><div class="v" style="font-size:17px">${M(tot[i])}</div></div>`).join('')}<div class="stat"><div class="l">合计</div><div class="v" style="font-size:17px">${M(tot.reduce((a,b)=>a+b,0))}</div></div></div>
+  <div class="card"><h3>最近记录</h3>${MAINT.map(m=>`<div class="li"><span class="chip">${m.c}</span><div style="flex:1"><div class="b">${esc(m.n||'—')}</div><div class="sm mut">${H[m.h].name} · ${fmt(D(m.d))}${m.hr?` · ${m.hr} 小时`:''}</div></div><div class="b">${m.a?M(m.a):'—'}</div></div>`).join('')}</div>`;
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');
+  if(!el)return;
+  const a=el.dataset.a,v=el.dataset.v;
+  if(a==='closesh'){if(e.target.closest('[data-stop]')&&e.target.closest('[data-stop]')!==el&&!e.target.closest('[data-a]')?.dataset.a)return;if(e.target!==el)return;}
+  if(a==='tab'){S.tab=v;S.hi=null;S.sh=null;S.pf=null;}
+  else if(a==='house'){S.hi=+v;S.fl=0;}
+  else if(a==='back'){S.hi=null;}
+  else if(a==='floor'){S.fl=+v;}
+  else if(a==='gear'){S.sh={k:'gear',h:S.hi||0,r:0};}
+  else if(a==='soon'){toast('预览版：此功能开发中');return;}
+  else if(a==='room'){const r=H[S.hi].rooms[+v];S.sh={k:r.t?'pay':'in',h:S.hi,r:+v};}
+  else if(a==='closesh'){S.sh=null;}
+  else if(a==='payfull'){const t=rm().t;const amt=due(t);const hh=S.sh.h,rr=S.sh.r;S.sh=null;pay(hh,rr,amt,el.dataset.m);}
+  else if(a==='paypart'){const amt=Math.round(+$('#pAmt').value);if(!(amt>0)){toast('请输入金额');return;}const m=$('#pM').value;const hh=S.sh.h,rr=S.sh.r;S.sh=null;pay(hh,rr,amt,m);}
+  else if(a==='prof'){S.pf={h:S.sh.h,r:S.sh.r};S.sh=null;}
+  else if(a==='closeprof'){S.pf=null;}
+  else if(a==='undo'){undo();return;}
+  else if(a==='deposit'){const n=S.cash[S.hi];S.cash[S.hi]=0;toast('已登记存款 '+M(n));}
+  else if(a==='movein'){
+    const name=$('#miN').value.trim();if(!name){toast('请输入姓名');return;}
+    const amt=calcIn();const hh=H[S.sh.h],r=rm();const rent=+$('#miRent').value||r.rent;const bw=+$('#miBw').value;
+    const t=mkT([name,'n',0,$('#miDate').value,''],rent,hh.start);
+    t.charge=amt;t.paid=0;t.bw=bw;t.ledger=[];t.hist=[{d:$('#miDate').value,r:rent}];
+    r.t=t;r.rent=rent;r.inc=null;S.sh=null;toast(name+' 已入住，应收 '+M(amt));
+  }
+  else if(a==='bf'){S.bf=v;}
+  else if(a==='billpaid'){const b=BILLS.find(x=>x.id==v);b.paid=!b.paid;}
+  else if(a==='mh'){S.mh=+v;}
+  else if(a==='mc'){S.mc=v;}
+  else if(a==='msave'){
+    const amt=+$('#mA').value||0,hr=+$('#mHr').value||0,n=$('#mN').value.trim();
+    if(!amt&&!hr){toast('请输入金额或工时');return;}
+    MAINT.unshift({h:S.mh,c:S.mc,a:amt,hr,d:'2026-12-03',n});toast('已保存');
+  }
+  render();
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(['miRent','miDate','miBw'].includes(id))calcIn();
+  if(id==='moD')calcOut();
+  if(id==='pfNote'&&S.pf)H[S.pf.h].rooms[S.pf.r].t.note=e.target.value;
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.a==='bw'&&S.pf){H[S.pf.h].rooms[S.pf.r].t.bw=+e.target.value;renderProf();}
+  if(e.target.id==='miBw')calcIn();
+});
+function pay(h,r,amt,m){
+  const t=H[h].rooms[r].t;t.paid+=amt;t.ledger.unshift({d:'刚刚',m,a:amt,w:'Sen',cur:1});
+  if(m==='现金')S.cash[h]+=amt;S.last={h,r,amt,m};render();toast('已记录 '+M(amt)+' · '+t.n,true);
+}
+function undo(){
+  const l=S.last;if(!l)return;const t=H[l.h].rooms[l.r].t;t.paid-=l.amt;
+  const i=t.ledger.findIndex(x=>x.d==='刚刚'&&x.a===l.amt&&x.m===l.m);if(i>-1)t.ledger.splice(i,1);
+  if(l.m==='现金')S.cash[l.h]-=l.amt;S.last=null;render();toast('已撤销');
+}
+render();
+</script>
+</body>
+</html>
