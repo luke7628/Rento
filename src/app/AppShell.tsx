@@ -12,10 +12,11 @@ export function AppShell() {
   const location = useLocation()
   const isSignIn = useMatch('/sign-in')
   const isLayoutEditor = useMatch('/settings/properties/:propertyId/layout')
-  const hideTabBar = Boolean(isSignIn || isLayoutEditor)
+  const isData = useMatch('/settings/data')
+  const hideTabBar = Boolean(isSignIn || isLayoutEditor || isData)
 
   return (
-    <div className="max-w-[430px] mx-auto min-h-dvh flex flex-col bg-light-surface">
+    <div className={`${isData ? 'max-w-6xl' : 'max-w-[430px]'} mx-auto min-h-dvh flex flex-col bg-light-surface`}>
       <div className={`flex-1 flex flex-col ${hideTabBar ? '' : 'pb-24'}`}>
         <Outlet />
       </div>

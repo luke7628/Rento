@@ -28,6 +28,10 @@ export function Settings() {
           <ListRow label="Add property" leftIcon="add" tone="primary" to="/settings/properties/new" />
         </ListGroup>
 
+        <ListGroup title="Data">
+          <ListRow label="Manage data" description="All properties, tenants and payments" leftIcon="table_view" chevron to="/settings/data" />
+        </ListGroup>
+
         <ListGroup title="Family">
           {d.profile.map((p) => (
             <ListRow key={p.id} label={p.name} value={p.role === 'admin' ? 'Admin' : p.role === 'viewer' ? 'Viewer' : 'Collector'} />

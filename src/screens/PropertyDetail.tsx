@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { saveProperty, useData, type Property } from '../data';
 import { weekday } from '../domain';
-import { ListGroup, ListRow, NavBar } from '../ui';
+import { ListGroup, ListRow, NavBar, PropertyLogo } from '../ui';
 import { DateInput, Field, FieldGroup, Input, Page } from './common';
 import { useToday } from './hooks/useToday';
 
@@ -49,6 +49,9 @@ function Form({ existing }: { existing?: Property }) {
       />
       <Page>
         <FieldGroup title="Details">
+          <Field label="Logo" hint="Image upload coming later">
+            <PropertyLogo name={name || 'New'} size={36} />
+          </Field>
           <Field label="Name">
             <Input value={name} placeholder="Maple St" onChange={(e) => setName(e.target.value)} />
           </Field>

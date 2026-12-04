@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { startStore, useAuth, useSyncState } from '../data';
 import { AllPayments } from '../screens/AllPayments';
 import { Collect } from '../screens/Collect';
+import { DataPage } from '../screens/data/DataPage';
 import { FloorPlan } from '../screens/FloorPlan';
 import { Home } from '../screens/Home';
 import { LayoutEditor } from '../screens/LayoutEditor';
@@ -43,6 +44,7 @@ export function App() {
             <Route path="/bills" element={<ComingSoon title="Bills" />} />
             <Route path="/maintenance" element={<ComingSoon title="Maintenance" />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/settings/data" element={<DataPage />} />
             <Route path="/settings/properties/:propertyId" element={<PropertyDetail />} />
             <Route path="/settings/properties/:propertyId/layout" element={<LayoutEditor />} />
             {import.meta.env.DEV ? <Route path="/dev/ui" element={<DevUiPage />} /> : null}
